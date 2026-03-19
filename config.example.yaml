@@ -1,0 +1,39 @@
+# MatrixBot Configuration
+# Copy this file to config.yaml and edit for your setup.
+
+matrix:
+  homeserver: "https://matrix.example.com"
+  bot_user_id: "@bot:matrix.example.com"
+  access_token: "syt_your_token_here"
+
+# Rooms to monitor (leave empty to respond in ALL joined rooms)
+rooms:
+  - "!your_room_id:matrix.example.com"
+  # - "!another_room:matrix.example.com"
+
+bot:
+  # Location for weather, sunrise/sunset
+  location: "Cushing, OK"
+
+  # NWS alert zone (find yours: https://alerts.weather.gov/)
+  nws_zone: "OKC081"
+
+  # USGS earthquake bounding box: minlat, maxlat, minlon, maxlon
+  quake_bounds: "33.5, 37.5, -103, -94.5"
+
+  # Branding
+  network_name: "OKMesh"
+  network_url: "https://okmesh.org"
+
+  # Timezone (IANA format)
+  timezone: "America/Chicago"
+
+  # Units: "imperial" (°F, mph) or "metric" (°C, km/h)
+  units: "imperial"
+
+  # Bridge-aware: parse commands from Meshtastic bridge relay messages
+  # Set to true if you run meshtastic-matrix-bridge in the same rooms
+  bridge_aware: true
+
+  # Custom MOTD (overrides auto-generated info)
+  # motd: "Welcome! Type cmd for commands."

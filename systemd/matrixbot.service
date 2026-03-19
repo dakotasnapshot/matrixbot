@@ -1,0 +1,22 @@
+[Unit]
+Description=MatrixBot — Matrix Room Auto-Responder
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=matrixbot
+WorkingDirectory=/opt/matrixbot
+
+ExecStart=/opt/matrixbot/venv/bin/python /opt/matrixbot/matrixbot.py
+
+Restart=always
+RestartSec=5
+
+Environment=PYTHONUNBUFFERED=1
+
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
