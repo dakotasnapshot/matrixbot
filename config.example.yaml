@@ -35,5 +35,9 @@ bot:
   # Set to true if you run meshtastic-matrix-bridge in the same rooms
   bridge_aware: true
 
+  # Bridge bot Matrix user ID (if different from this bot's user ID)
+  # Messages from this user will be parsed for mesh-relayed commands
+  # bridge_bot_id: "@meshtastic:matrix.example.com"
+
   # Custom MOTD (overrides auto-generated info)
   # motd: "Welcome! Type cmd for commands."

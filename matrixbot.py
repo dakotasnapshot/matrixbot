@@ -340,10 +340,6 @@ async def on_message(room, event: RoomMessageText) -> None:
     if WATCH_ROOMS and room_id not in WATCH_ROOMS:
         return
 
-    # Ignore our own messages
-    if event.sender == BOT_USER_ID:
-        return
-
     # Skip old events from before startup
     ts = getattr(event, "server_timestamp", None)
     if isinstance(ts, int) and ts < (STARTUP_MS - 2000):
@@ -351,6 +347,26 @@ async def on_message(room, event: RoomMessageText) -> None:
 
     body_raw = (event.body or "").strip()
     if not body_raw:
+        return
+
+    # Handle messages from the bridge bot (mesh-relayed messages)
+    # These come from the bridge's Matrix account, not from regular users
+    bridge_bot = cfg.get("bot", {}).get("bridge_bot_id", "")
+    if event.sender == BOT_USER_ID or (bridge_bot and event.sender == bridge_bot):
+        # Parse mesh relay format: "📡 Mesh [ch0] !abc123 (snr=10): test"
+        if BRIDGE_AWARE:
+            import re as _re
+            mesh_match = _re.match(r"📡\s*Mesh.*?:\s*(.+)", body_raw, _re.DOTALL)
+            if mesh_match:
+                mesh_text = mesh_match.group(1).strip()
+                response = handle_command(mesh_text, sender="mesh user")
+                if response:
+                    print(f"[CMD] mesh user via bridge: {mesh_text} → responding")
+                    await client.room_send(
+                        room_id=room_id,
+                        message_type="m.room.message",
+                        content={"msgtype": "m.text", "body": response},
+                    )
         return
 
     # Dedup
