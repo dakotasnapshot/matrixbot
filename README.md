@@ -1,5 +1,7 @@
 # 🤖 MatrixBot — Matrix Room Auto-Responder
 
+Maintained personally by [Dakota Cole (@dakotasnapshot)](https://github.com/dakotasnapshot).
+
 A lightweight Python bot for [Matrix](https://matrix.org/) rooms. Responds to keyword commands with weather, earthquake data, NWS alerts, and more.
 
 **Bridge-aware** — works standalone in any Matrix room, and also recognizes commands relayed through a [Meshtastic bridge](https://github.com/dakotasnapshot/meshtastic-matrix-bridge). Set up the bridge for Meshtastic relay, then add MatrixBot to the same rooms for auto-responses — they work together seamlessly.
